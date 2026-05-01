@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Nuevo usuario' if mode == 'create' else 'Editar usuario' }} | Usuarios MVC{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container narrow">
+        <div class="dashboard-header">
+            <div>
+                <span class="eyebrow">{{ 'Crear registro' if mode == 'create' else 'Actualizar registro' }}</span>
+                <h1>{{ 'Nuevo usuario' if mode == 'create' else 'Editar usuario' }}</h1>
+                <p>{{ 'Agrega un usuario manualmente al sistema.' if mode == 'create' else 'Modifica datos del usuario seleccionado.' }}</p>
+            </div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-soft">
+                <i class="bi bi-arrow-left"></i>
+                Volver
+            </a>
+        </div>
+
+        <div class="form-card">
+            <form method="post" class="row g-3">
+                <div class="col-md-6">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" value="{{ user.nombre if user else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ user.email if user else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="rol" class="form-label">Rol</label>
+                    {% set current_role = user.rol if user else '' %}
+                    <select class="form-select" id="rol" name="rol" required>
+                        <option value="" disabled {{ 'selected' if not current_role else '' }}>Seleccionar</option>
+                        {% for role in ['Estudiante', 'Docente', 'Coordinador', 'Invitado', 'Administrador'] %}
+                            <option value="{{ role }}" {{ 'selected' if current_role == role else '' }}>{{ role }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label for="password" class="form-label">{{ 'Password' if mode == 'create' else 'Nuevo password' }}</label>
+                    <input type="password" class="form-control" id="password" name="password" minlength="8" {{ 'required' if mode == 'create' else '' }} placeholder="{{ 'Mínimo 8 caracteres' if mode == 'create' else 'Opcional' }}">
+                </div>
+                <div class="col-12 d-flex justify-content-end gap-2">
+                    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary-gradient">
+                        <i class="bi bi-save2"></i>
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,332 @@
+:root {
+    --soft-apricot: #f9dbbd;
+    --cotton-candy: #ffa5ab;
+    --blush-rose: #da627d;
+    --cherry-rose: #a53860;
+    --crimson-violet: #450920;
+    --ink: #24101a;
+    --muted: #76596a;
+    --surface: #fff9f5;
+    --white: #ffffff;
+    --shadow: 0 24px 70px rgba(69, 9, 32, 0.16);
+}
+
+* {
+    letter-spacing: 0;
+}
+
+body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 12% 12%, rgba(255, 165, 171, 0.34), transparent 28%),
+        linear-gradient(135deg, var(--soft-apricot) 0%, #fff7f1 44%, #ffe5e4 100%);
+}
+
+.app-navbar {
+    background: var(--crimson-violet);
+    box-shadow: 0 12px 36px rgba(69, 9, 32, 0.22);
+}
+
+.navbar-brand,
+.app-navbar .nav-link {
+    color: var(--white);
+    font-weight: 700;
+}
+
+.app-navbar .nav-link:hover,
+.navbar-brand:hover {
+    color: var(--soft-apricot);
+}
+
+.brand-mark {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    place-items: center;
+    color: var(--crimson-violet);
+    background: var(--cotton-candy);
+    border-radius: 10px;
+}
+
+.btn-nav {
+    color: var(--crimson-violet);
+    background: var(--soft-apricot);
+    border: 0;
+    font-weight: 800;
+}
+
+.auth-section,
+.dashboard-section {
+    padding: 72px 0;
+}
+
+.auth-section.compact {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    align-items: center;
+}
+
+.hero-copy h1,
+.dashboard-header h1 {
+    max-width: 650px;
+    margin: 10px 0 16px;
+    color: var(--crimson-violet);
+    font-size: clamp(2.1rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.02;
+}
+
+.hero-copy p,
+.dashboard-header p {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1.08rem;
+}
+
+.eyebrow {
+    color: var(--cherry-rose);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.feature-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.feature-row span,
+.role-pill {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    color: var(--crimson-violet);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(218, 98, 125, 0.22);
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.form-card,
+.table-shell,
+.stats-strip {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.form-card {
+    padding: 32px;
+}
+
+.form-card-header,
+.dashboard-header,
+.stats-strip {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.form-card-header {
+    margin-bottom: 24px;
+}
+
+.form-card h2 {
+    margin: 4px 0 0;
+    color: var(--crimson-violet);
+    font-weight: 800;
+}
+
+.form-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--blush-rose), var(--crimson-violet));
+    border-radius: 16px;
+    font-size: 1.45rem;
+}
+
+.form-label {
+    color: var(--crimson-violet);
+    font-weight: 700;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border: 1px solid rgba(165, 56, 96, 0.22);
+    border-radius: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--blush-rose);
+    box-shadow: 0 0 0 0.22rem rgba(218, 98, 125, 0.18);
+}
+
+.btn {
+    border-radius: 13px;
+    font-weight: 800;
+}
+
+.btn-primary-gradient {
+    color: var(--white);
+    border: 0;
+    background: linear-gradient(135deg, var(--blush-rose), var(--cherry-rose) 52%, var(--crimson-violet));
+    box-shadow: 0 14px 28px rgba(165, 56, 96, 0.24);
+}
+
+.btn-primary-gradient:hover {
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.btn-soft {
+    color: var(--cherry-rose);
+    background: rgba(249, 219, 189, 0.74);
+    border: 1px solid rgba(165, 56, 96, 0.18);
+}
+
+.btn-danger-soft {
+    color: var(--white);
+    background: var(--blush-rose);
+    border: 1px solid var(--blush-rose);
+}
+
+.login-shell,
+.narrow {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.login-card {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.helper-note {
+    margin-top: 20px;
+    padding: 14px;
+    color: var(--muted);
+    background: rgba(249, 219, 189, 0.55);
+    border-radius: 14px;
+    font-size: 0.92rem;
+}
+
+.dashboard-header {
+    margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.stats-strip {
+    margin-bottom: 24px;
+    padding: 20px 24px;
+}
+
+.stats-strip span {
+    display: block;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.stats-strip strong {
+    color: var(--crimson-violet);
+    font-size: 1.45rem;
+}
+
+.table-shell {
+    overflow: hidden;
+}
+
+.app-table {
+    margin: 0;
+}
+
+.app-table thead th {
+    padding: 18px 20px;
+    color: var(--white);
+    background: var(--crimson-violet);
+    border: 0;
+}
+
+.app-table tbody td {
+    padding: 18px 20px;
+    border-color: rgba(165, 56, 96, 0.12);
+}
+
+.user-cell {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.user-cell span {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    color: var(--white);
+    background: var(--cherry-rose);
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.empty-state {
+    padding: 50px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 700;
+}
+
+.empty-state i {
+    display: block;
+    color: var(--blush-rose);
+    font-size: 2rem;
+}
+
+.app-modal {
+    border: 0;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.app-toast {
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(69, 9, 32, 0.22);
+}
+
+@media (max-width: 767px) {
+    .auth-section,
+    .dashboard-section {
+        padding: 42px 0;
+    }
+
+    .form-card {
+        padding: 24px;
+    }
+
+    .dashboard-header,
+    .stats-strip {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .app-table tbody td,
+    .app-table thead th {
+        white-space: nowrap;
+    }
+}
