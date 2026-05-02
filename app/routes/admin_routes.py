@@ -37,6 +37,7 @@ def create_user():
                 email=request.form.get("email", ""),
                 rol=request.form.get("rol", ""),
                 password=request.form.get("password", ""),
+                allow_admin_role=True,
             )
             flash("Usuario creado correctamente.", "success")
             return redirect(url_for("admin.dashboard"))
@@ -62,6 +63,7 @@ def edit_user(user_id):
                 email=request.form.get("email", ""),
                 rol=request.form.get("rol", ""),
                 password=request.form.get("password", ""),
+                allow_admin_role=True,
             )
             flash("Usuario actualizado correctamente.", "success")
             return redirect(url_for("admin.dashboard"))

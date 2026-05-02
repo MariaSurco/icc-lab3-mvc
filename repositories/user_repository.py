@@ -7,7 +7,7 @@ class UserRepository:
             cursor = connection.cursor(dictionary=True)
             cursor.execute(
                 """
-                SELECT id, nombre, email, rol, created_at, updated_at
+                SELECT id, nombre, email, rol, password_hash, created_at, updated_at
                 FROM usuarios
                 ORDER BY created_at DESC, id DESC
                 """

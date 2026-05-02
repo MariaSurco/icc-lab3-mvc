@@ -21,6 +21,7 @@ def register():
                 email=request.form.get("email", ""),
                 rol=request.form.get("rol", ""),
                 password=request.form.get("password", ""),
+                allow_admin_role=True,
             )
             flash("Registro exitoso. Tu cuenta fue creada correctamente.", "success")
             return redirect(url_for("public.register"))
